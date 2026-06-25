@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root {
+    --primary-color: #4a90e2;
+    --danger-color: #e74c3c;
+    --bg-color: #f4f7f6;
+    --text-color: #333;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+    color: var(--text-color);
+}
+
+/* Container styling (optional: wrap your content in a div) */
+body > * {
+    max-width: 400px;
+    width: 100%;
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Form styling */
+form[action="/add"] {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input[type="text"] {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    border-color: var(--primary-color);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    transition: opacity 0.2s;
+}
+
+button[type="submit"] {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 15px;
+}
+
+/* List styling */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+li:last-child {
+    border-bottom: none;
+}
+
+/* Checkbox and Task Text */
+input[type="checkbox"] {
+    margin-right: 15px;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+/* Style for completed tasks */
+input[checked] + span, 
+input[checked] ~ .task-text {
+    text-decoration: line-through;
+    color: #888;
+}
+
+/* Inline Delete Form */
+span form {
+    display: inline;
+}
+
+span button {
+    background-color: transparent;
+    color: var(--danger-color);
+    font-size: 0.8rem;
+    padding: 5px 10px;
+    border: 1px solid var(--danger-color);
+}
+
+span button:hover {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+    </style>
+</head>
+<body>
+    <form action="/add" method="POST">
+    <input type="text" name="task" placeholder="Enter Task">
+    <button type="submit">Add</button>
+</form>
+    <ul>
+        {% for element in todos%}
+        <li> 
+            <input type="checkbox"
+            {% if element.is_done %}
+            checked
+            {% endif %}
+
+            onchange="window.location.href='/update/{{element.id}}'">
+
+            {{element.task}}
+            <span>
+            <form action="/delete/{{element.id}}"method="POST">
+                <button type="submit">Delete</button>
+            </form>
+        </span>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
